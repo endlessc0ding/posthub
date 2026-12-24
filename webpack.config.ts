@@ -1,22 +1,26 @@
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
-import { ProgressPlugin } from "webpack";
 import { Configuration } from "webpack";
-import { BuildPaths } from "./config/build/build";
-import { buildPlugins } from "./config/build/buildPlugins";
-import { buildRules } from "./config/build/buildRules";
-import { buildResolvers } from "./config/build/buildResolvers";
+import { BuildEnv, BuildPaths } from "./config/build/build";
 import { buildWebpackConfig } from "./config/build/buildWebpackConfig";
 
-// type Mode = "development" | "production";
-const mode = "development";
+// mode= "development" | "production";
 
-const buildPaths: BuildPaths = {
-  entry: path.resolve(__dirname, "src", "index.ts"),
-  build: path.resolve(__dirname, "build"),
-  html: path.resolve(__dirname, "public", "index.html"),
-  favicon: path.resolve(__dirname, "public", "favicon.ico"),
+export default (env: BuildEnv): Configuration => {
+  const mode = env.mode || "development";
+  const isDev = mode === "development";
+  const PORT = env.port || 3000;
+
+  const buildPaths: BuildPaths = {
+    entry: path.resolve(__dirname, "src", "index.ts"),
+    build: path.resolve(__dirname, "build"),
+    html: path.resolve(__dirname, "public", "index.html"),
+    favicon: path.resolve(__dirname, "public", "favicon.ico"),
+  };
+  const config: Configuration = buildWebpackConfig({
+    buildPaths,
+    mode,
+    isDev,
+    port: PORT,
+  });
+  return config;
 };
-const config: Configuration = buildWebpackConfig({ buildPaths, mode });
-
-export default config;

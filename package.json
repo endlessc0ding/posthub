@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "webpack"
+    "build:prod": "webpack --env mode=production",
+    "build:dev": "webpack --env mode=development",
+    "start": "webpack serve --env port=3000"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +26,7 @@
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "webpack": "^5.114.2",
-    "webpack-cli": "^7.3.3"
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1"
   }
 }
