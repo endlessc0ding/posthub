@@ -1,4 +1,4 @@
-// import s from './Counter.module.scss'
+import s from "./Counter.module.scss";
 
 import { useState } from "react";
 
@@ -12,7 +12,7 @@ export const Counter = ({ classNames }: CounterProps) => {
     // <div className={[s.counter, classNames].filter(Boolean).join(' ')}>
 
     <div>
-      <h1>{count}</h1>
+      <h1 className={s.title}>{count}</h1>
       <button onClick={() => sertCount(count + 1)}>+</button>
     </div>
   );
