@@ -1,9 +1,12 @@
 import { Link, Route, Routes } from "react-router";
-import { HomePage } from "../pages/HomePage";
-import { ArticlesPage } from "../pages/ArticlesPage/ui";
+import { HomePage } from "@/pages/HomePage";
+
 import { Suspense } from "react";
-import { Theme } from "./providers/ThemeProvider/ThemeContext";
+
 import { useTheme } from "./providers/ThemeProvider/useTheme";
+import { ArticlesPage } from "@/pages/ArticlesPage";
+import { AppRouter } from "./providers/router/AppRouter";
+import { routeConfig } from "@/shared/config/routeConfig/routeConfig";
 
 interface AppProps {
   classNames?: string;
@@ -11,21 +14,17 @@ interface AppProps {
 
 export const App = ({ classNames }: AppProps) => {
   const { theme, toggleTheme } = useTheme();
- 
+
   return (
     <div className={[`app`, `${theme}`, classNames].filter(Boolean).join(" ")}>
       App
       <header>
-        <Link to={"/"}>{"Home"}</Link>
-        <Link to={"/articles"}>{"Articles"}</Link>
+        {routeConfig.map((route) => (
+          <Link to={route.path}>{route.name}</Link>
+        ))}
         <button onClick={() => toggleTheme()}>toggleTheme</button>
       </header>
-      <Suspense fallback={<div>{"Loading..."}</div>}>
-        <Routes>
-          <Route element={<HomePage />} path={"/"} />
-          <Route element={<ArticlesPage />} path={"/articles"} />
-        </Routes>
-      </Suspense>
+      <AppRouter />
     </div>
   );
 };

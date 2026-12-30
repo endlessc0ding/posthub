@@ -1,4 +1,3 @@
-import { Counter } from "../../../widgets/Counter";
 import s from "./HomePage.module.scss";
 
 interface HomePageProps {
@@ -9,7 +8,6 @@ const HomePage = ({ classNames }: HomePageProps) => {
   return (
     <div className={[s.homePage, classNames].filter(Boolean).join(" ")}>
       HomePage
-      <Counter />
     </div>
   );
 };
