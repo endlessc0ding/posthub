@@ -1,3 +1,12 @@
 @use "reset";
 @use "themes/dark";
 @use "themes/light";
+@use "variables";
+
+.app {
+  font: var(--font-m);
+  background: var(--color-bg);
+  width: 100%;
+  color: var(--color-primary);
+  min-height: 100vh;
+}
