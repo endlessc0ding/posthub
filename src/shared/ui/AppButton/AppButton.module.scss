@@ -1,0 +1,22 @@
+.appButton {
+  cursor: pointer;
+  transition: all linear var(--duration-hover);
+  &.clear {
+    background: none;
+    border: none;
+    outline: none;
+    &:hover {
+      color: var(--color-accented);
+    }
+  }
+  &.icon {
+    background: none;
+    border: none;
+    outline: none;
+    fill: var(--color-bg);
+    padding: 10px;
+    &:hover {
+      fill: var(--color-accented);
+    }
+  }
+}

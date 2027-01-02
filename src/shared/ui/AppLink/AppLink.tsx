@@ -19,7 +19,9 @@ export const AppLink = ({
   return (
     <Link
       {...otherProps}
-      className={[s.appLink, classNames].filter(Boolean).join(" ")}
+      className={[s.appLink, s[colorType], classNames]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </Link>

@@ -2,6 +2,12 @@
   cursor: pointer;
   padding: 10px;
   text-decoration: none;
+  &.primary {
+    color: var(--color-primary);
+    &:hover {
+      color: var(--color-accented);
+    }
+  }
   &.primaryInverted {
     color: var(--color-primary-inverted);
     &:hover {

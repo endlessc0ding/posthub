@@ -6,6 +6,7 @@ import {
 import { Link } from "react-router";
 import s from "./Header.module.scss";
 import { AppLink } from "@/shared/ui/AppLink/AppLink";
+import { ThemeSwitcher } from "@/shared/ui/ThemeSwitcher/ThemeSwitcher";
 
 interface HeaderProps {
   classNames?: string;
@@ -17,7 +18,9 @@ export const Header = ({ classNames }: HeaderProps) => {
   return (
     <header className={[s.header, classNames].filter(Boolean).join(" ")}>
       <AppLink to={routePaths.home}>{"Posthub"}</AppLink>
-      <button onClick={() => toggleTheme()}>toggleTheme</button>
+
+      <ThemeSwitcher onClick={() => toggleTheme()} />
+        
       <nav>
         {routeConfig.map((route) => (
           <AppLink key={route.name + route.path} to={route.path}>
