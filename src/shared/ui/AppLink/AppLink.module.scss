@@ -1,0 +1,11 @@
+.appLink {
+  cursor: pointer;
+  padding: 10px;
+  text-decoration: none;
+  &.primaryInverted {
+    color: var(--color-primary-inverted);
+    &:hover {
+      color: var(--color-accented);
+    }
+  }
+}

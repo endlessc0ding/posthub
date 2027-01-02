@@ -7,10 +7,10 @@ export function classNamesss(
 ): string {
   return [
     cls,
+    ...additional.filter(Boolean),
     ...Object.entries(mods)
       .filter(([key, value]) => Boolean(value))
       .map(([key, value]) => key),
-    ...additional,
   ].join(" ");
 }
 classNamesss("123", { "111": true, "222": false }, ["456", "789"]);
